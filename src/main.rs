@@ -1,19 +1,20 @@
-use axum::{Router, routing::get};
+use axum::{routing::get, Router};
 
 #[tokio::main]
 async fn main() {
-    // Create a router that responds to GET requests at "/"
-    let app = Router::new()
-        .route("/", get(|| async { "Hello, World!" }));
+    let app = Router::new().route("/", get(home));
 
-    // Start the server on localhost:3000
     let listener = tokio::net::TcpListener::bind("127.0.0.1:3000")
         .await
         .unwrap();
-    
+
     println!("Server running at http://127.0.0.1:3000");
     println!("Press Ctrl+C to stop");
-    
-    // Serve forever
+
     axum::serve(listener, app).await.unwrap();
+}
+
+// String implements IntoResponse
+async fn home() -> String {
+    "Hello, Rustaceans".to_string()
 }
